@@ -1,0 +1,12 @@
+services:
+  mc-email-whitelist:
+    build: .
+    image: localhost/mc-email-whitelist:latest
+    container_name: mc-email-whitelist
+    restart: unless-stopped
+    # Host networking lets the app reach RCON / Gotify / IMAP on 127.0.0.1.
+    network_mode: host
+    env_file:
+      - .env
+    volumes:
+      - ./data:/data
